@@ -1,0 +1,72 @@
+<h1>
+    Kalandor regisztráció
+</h1>
+
+<form [formGroup]="adventurerForm" (ngSubmit)="save()">
+    <div class="input">
+        <label for="username" class="forml-label">
+            Felhasználónév
+           
+            @if(adventurerForm.controls.username.invalid && 
+            adventurerForm.controls.username.touched) 
+            {
+                <small class="errorText">A felhasználónév megadása kötelező, (min. 3 karakter)</small>
+            }
+
+            <!-- @if(adventurerForm.get('username')?.errors?.['required']
+            && adventurerForm.get('username')?.touched ){
+                <small class="errorText">A felhasználónév megadása kötelező</small>
+            } -->
+
+        </label>
+        <input type="text" class="form-control"
+         @if(adventurerForm.controls.username.invalid && 
+            adventurerForm.controls.username.touched) 
+            {
+                placeholder="aaa"
+            }
+        formControlName="username" id="username">
+
+    </div>
+
+    <div class="input">
+        <label for="email" class="forml-label">Email</label>
+         
+            @if(adventurerForm.controls.email.invalid && 
+            adventurerForm.controls.email.touched) 
+            {
+                <small class="errorText">Email megadása kötelező</small>
+            }
+        <input type="text" class="form-control" 
+         formControlName= "email" id="email">
+        
+    </div>
+
+    <div class="input">
+        <label for="level" class="forml-label">Szint</label>
+        @if(adventurerForm.controls.level.invalid && 
+            adventurerForm.controls.level.touched) 
+            {
+                <small class="errorText">Szint megadása kötelező (1-99)</small>
+            }
+        <input type="text" class="form-control"
+         formControlName="level" id="level">
+    </div>
+
+    
+    <div class="input">
+        <label for="password" class="forml-label">Jelszó</label>
+        @if(adventurerForm.controls.password.invalid && 
+            adventurerForm.controls.password.touched) 
+            {
+                <small class="errorText">Jelszó megadása kötelező</small>
+            }
+        <input type="text" class="form-control"
+         formControlName="password" id="password">
+    </div>
+
+
+    <button type="submit" [disabled]="adventurerForm.invalid"
+     class="btn btn-primary my-3"> Mentés </button>
+
+</form>
